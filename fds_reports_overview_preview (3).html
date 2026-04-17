@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDS Reports Overview — Columbia Engineering Finance</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600;700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1F365C;
+    --navy-dark: #172A47;
+    --navy-header: #274372;
+    --blue-light: #C8D8F0;
+    --blue-accent: #4A7FD4;
+    --gold: #C8A84B;
+    --white: #FFFFFF;
+    --off-white: #F4F6FB;
+    --text-dark: #1E2B3C;
+    --text-muted: #5A6A8A;
+    --border: #D9E0EC;
+    --slide-w: 960px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #071336;
+    font-family: 'Source Sans 3', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  .stage { width: var(--slide-w); max-width: 100%; }
+  .slideshow {
+    width: var(--slide-w);
+    max-width: 100%;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(0,0,0,0.6), 0 0 0 1px rgba(255,255,255,0.08);
+    background: var(--off-white);
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transform: translateX(60px);
+    transition: opacity 0.42s ease, transform 0.42s ease;
+    pointer-events: none;
+  }
+  .slide.active { opacity: 1; transform: translateX(0); pointer-events: auto; }
+  .slide.exit { opacity: 0; transform: translateX(-60px); }
+  .slide-inner { width: 100%; height: 100%; display: flex; flex-direction: column; }
+
+  .slide-header {
+    background: var(--navy-header);
+    padding: 16px 34px 14px;
+  }
+  .eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+  .slide-header h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 20px;
+    line-height: 1.12;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .header-rule { height: 10px; background: #fff; }
+  .slide-body {
+    flex: 1;
+    background: var(--off-white);
+    padding: 28px 34px;
+    color: var(--text-dark);
+  }
+
+  #s1 .slide-inner {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  #s1 .title-wrap {
+    padding: 0 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  #s1 .title-wrap::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 18%;
+    bottom: 18%;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--gold), rgba(200,168,75,0.2));
+  }
+  #s1 .pre-title {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  #s1 h1 {
+    font-family: 'EB Garamond', serif;
+    font-size: 44px;
+    line-height: 1.12;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  #s1 .subtitle {
+    color: var(--blue-light);
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 560px;
+    font-style: italic;
+  }
+  #s1 .badges { display: flex; gap: 12px; margin-top: 28px; }
+  #s1 .badge {
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.07);
+    color: var(--gold);
+    border-radius: 4px;
+    padding: 6px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  #s1 .footer-bar {
+    background: rgba(0,0,0,0.22);
+    padding: 14px 58px;
+  }
+  #s1 .footer-main {
+    font-family: 'EB Garamond', serif;
+    font-size: 13px;
+    color: var(--blue-light);
+  }
+  #s1 .footer-sub {
+    font-size: 10px;
+    color: rgba(200,216,240,0.62);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    height: 100%;
+  }
+  .lead-box {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+    border-radius: 16px;
+    padding: 30px 28px;
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .lead-box h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    line-height: 1.15;
+    margin-bottom: 14px;
+  }
+  .lead-box p {
+    color: var(--blue-light);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .info-panel {
+    background: #EEF3FA;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+
+  .question-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .q-card, .cat-card, .video-card, .report-card, .detail-tile {
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid var(--border);
+    box-shadow: 0 3px 10px rgba(17,31,51,0.06);
+  }
+  .q-card {
+    padding: 16px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+  .q-card:hover, .cat-card:hover, .report-card:hover, .detail-tile:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(17,31,51,0.12);
+    border-color: #AFC3E3;
+  }
+  .q-icon { font-size: 18px; line-height: 1; }
+  .q-text { font-size: 13px; line-height: 1.4; color: var(--text-dark); font-weight: 600; }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .cat-card {
+    padding: 18px 18px 16px;
+    border-left: 6px solid var(--blue-accent);
+    cursor: pointer;
+  }
+  .cat-card h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 19px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .cat-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .video-layout {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    gap: 22px;
+    height: 100%;
+  }
+  .video-frame {
+    background: linear-gradient(135deg, var(--navy) 0%, #213D69 100%);
+    border-radius: 18px;
+    padding: 26px;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-frame::after {
+    content: '▶';
+    position: absolute;
+    right: 26px;
+    bottom: 20px;
+    font-size: 62px;
+    color: rgba(255,255,255,0.08);
+    font-weight: 700;
+  }
+  .video-frame h2 {
+    font-family: 'EB Garamond', serif;
+    font-size: 30px;
+    margin-bottom: 12px;
+  }
+  .video-frame p {
+    color: var(--blue-light);
+    font-size: 14px;
+    line-height: 1.65;
+    max-width: 480px;
+  }
+  .video-panel {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .video-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .video-list div {
+    font-size: 13px;
+    color: var(--text-dark);
+    line-height: 1.5;
+    padding-left: 14px;
+    position: relative;
+  }
+  .video-list div::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .report-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 20px;
+    height: 100%;
+  }
+  .report-main {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .context {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .hero-question {
+    font-family: 'EB Garamond', serif;
+    font-size: 24px;
+    color: #23356A;
+    line-height: 1.2;
+    background: #DEE5EF;
+    border-left: 6px solid var(--blue-accent);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .bullet-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 4px;
+  }
+  .bullet-list li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #26364F;
+    padding-left: 16px;
+    position: relative;
+  }
+  .bullet-list li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    top: -1px;
+    color: var(--gold);
+    font-size: 16px;
+    font-weight: 700;
+  }
+  .report-side {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .meta-card, .why-card {
+    background: #DFE5EE;
+    border: 1px solid #CED7E3;
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .meta-card.primary {
+    background: var(--navy-header);
+    border: none;
+  }
+  .meta-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .meta-card .meta-label { color: var(--blue-accent); }
+  .meta-card.primary .meta-label { color: var(--gold); }
+  .meta-value {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #23356A;
+  }
+  .meta-card.primary .meta-value { color: #EEF2FF; }
+  .why-card {
+    background: #E8EBF1;
+    border-left: 5px solid var(--gold);
+  }
+  .why-card .meta-label { color: #B58B2C; }
+
+  .report-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .report-card {
+    padding: 14px 14px 12px;
+    cursor: pointer;
+    min-height: 126px;
+  }
+  .report-card .kicker {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .report-card .name {
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .report-card .desc {
+    font-size: 11px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 14px;
+  }
+  .detail-tile {
+    padding: 16px 16px 14px;
+    cursor: pointer;
+    border-left: 6px solid var(--blue-accent);
+    min-height: 168px;
+  }
+  .detail-tile h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .detail-tile p {
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .takeaway-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 18px;
+  }
+  .takeaway-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .takeaway-card h3 {
+    font-family: 'EB Garamond', serif;
+    font-size: 18px;
+    color: var(--navy);
+    margin-bottom: 8px;
+  }
+  .takeaway-card p {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--text-muted);
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 18px;
+    width: var(--slide-w);
+    max-width: 100%;
+    justify-content: space-between;
+  }
+  .ctrl-btn {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .ctrl-btn:disabled { opacity: 0.3; cursor: default; }
+  .home-btn { color: var(--gold); border-color: rgba(200,168,75,0.35); }
+  .progress-bar {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--navy) 0%, var(--navy-dark) 100%);
+    transition: width 0.35s ease;
+  }
+  .slide-counter {
+    font-family: 'EB Garamond', serif;
+    color: rgba(255,255,255,0.65);
+    font-size: 15px;
+  }
+  .slide-counter span { color: #fff; font-weight: 700; }
+  .dot-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 12px;
+    width: var(--slide-w);
+    max-width: 100%;
+    justify-content: center;
+  }
+  .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.16);
+    cursor: pointer;
+  }
+  .dot.active { background: var(--gold); transform: scale(1.2); }
+
+  .acrylic-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8,14,46,0.55);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .acrylic-backdrop.open { opacity: 1; pointer-events: auto; }
+  .acrylic-card {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.9);
+    width: min(900px, 92vw);
+    min-height: 380px;
+    background: #EEF2F7;
+    border-radius: 18px;
+    padding: 24px;
+    z-index: 1001;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease, transform 0.28s ease;
+    box-shadow: 0 28px 90px rgba(0,0,0,0.38);
+  }
+  .acrylic-card.open { opacity: 1; pointer-events: auto; transform: translate(-50%, -50%) scale(1); }
+  .ac-header { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 12px; }
+  .ac-icon {
+    width: 46px; height: 46px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(to bottom, var(--navy) 0%, var(--navy-dark) 100%);
+    color: #fff; font-size: 24px; flex-shrink: 0;
+  }
+  .ac-question {
+    font-family: 'EB Garamond', serif;
+    font-size: 28px;
+    color: #101722;
+    line-height: 1.1;
+  }
+  .ac-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.45;
+    margin-top: 4px;
+  }
+  .ac-close {
+    margin-left: auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    background: #DDE6F1; border: 1px solid #C8D5E6;
+    color: var(--navy); display: flex; align-items: center; justify-content: center;
+    cursor: pointer; font-size: 16px;
+  }
+  .ac-divider { height: 1px; background: linear-gradient(90deg, var(--blue-accent), rgba(74,127,212,0.16)); margin-bottom: 14px; }
+  .ac-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--navy); margin-bottom: 12px;
+  }
+  .ac-reports {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .ac-report-item {
+    background: #F7F9FC;
+    border: 2px solid #A8C9DF;
+    border-left: 10px solid #0F87CB;
+    border-radius: 10px;
+    padding: 20px 18px;
+    min-height: 208px;
+  }
+  .ar-name {
+    font-family: 'EB Garamond', serif;
+    font-size: 17px;
+    color: #2B2B2B;
+    margin-bottom: 10px;
+    line-height: 1.25;
+    text-align: center;
+  }
+  .ar-desc {
+    font-size: 11px;
+    color: #27384F;
+    line-height: 1.6;
+  }
+  .ac-hint {
+    margin-top: 14px;
+    font-size: 10.5px;
+    color: #667792;
+    text-align: right;
+    font-style: italic;
+  }
+
+  #s8 .report-layout,
+  #s9 .report-layout {
+    grid-template-columns: 1.02fr 0.98fr;
+    gap: 16px;
+  }
+  #s8 .report-main,
+  #s9 .report-main {
+    gap: 9px;
+  }
+  #s8 .bullet-list,
+  #s9 .bullet-list {
+    gap: 6px;
+  }
+  #s8 .bullet-list li,
+  #s9 .bullet-list li {
+    font-size: 12px;
+    line-height: 1.4;
+    padding-left: 14px;
+  }
+  #s8 .hero-question,
+  #s9 .hero-question {
+    font-size: 21px;
+    padding: 13px 15px;
+  }
+  #s8 .report-side,
+  #s9 .report-side {
+    gap: 10px;
+  }
+  #s8 .meta-card,
+  #s8 .why-card,
+  #s9 .meta-card,
+  #s9 .why-card {
+    padding: 14px 16px;
+  }
+  #s8 .meta-value,
+  #s9 .meta-value {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+  #s8 .report-strip {
+    margin-top: 2px;
+    gap: 8px;
+  }
+  #s8 .report-card {
+    min-height: 112px;
+    padding: 12px 12px 10px;
+  }
+  #s8 .report-card .kicker {
+    font-size: 9px;
+    margin-bottom: 5px;
+  }
+  #s8 .report-card .name {
+    font-size: 12px;
+    line-height: 1.25;
+    margin-bottom: 5px;
+  }
+  #s8 .report-card .desc {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+  #s9 .detail-grid {
+    margin-top: 4px;
+    gap: 8px;
+  }
+  #s9 .detail-tile {
+    min-height: 122px;
+    padding: 12px 12px 10px;
+  }
+  #s9 .detail-tile h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+  }
+  #s9 .detail-tile p {
+    font-size: 10.5px;
+    line-height: 1.38;
+  }
+
+  @media (max-width: 980px) {
+    :root { --slide-w: 100vw; }
+    .slideshow { font-size: 0.86em; }
+  }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="slideshow" id="slideshow">
+
+    <div class="slide active" id="s1">
+      <div class="slide-inner">
+        <div class="title-wrap">
+          <div class="pre-title">Columbia Engineering Finance</div>
+          <h1>FDS Reports Overview</h1>
+          <div class="subtitle">A practical guide to choosing the right reports by business need</div>
+          <div class="badges">
+            <div class="badge">Finance &amp; AP Staff</div>
+            <div class="badge">Essential Training</div>
+          </div>
+        </div>
+        <div class="footer-bar">
+          <div class="footer-main">Columbia University</div>
+          <div class="footer-sub">Financial Data Store · report training</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s2">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Overview</div><h1>Why FDS Matters</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="two-col">
+            <div class="lead-box">
+              <h2>Why this training matters</h2>
+              <p>The Financial Data Store (FDS) supports financial, operational, and research decision-making across the organization. This training is designed to help you identify the right report based on your objective—not just where reports are located.</p>
+            </div>
+            <div class="info-panel">
+              <div class="section-label">What this means in practice</div>
+              <div class="bullet-list" style="margin-top:0;">
+                <li>Start with the business need, not the report list.</li>
+                <li>Choose summary reports for position and performance.</li>
+                <li>Choose detail reports for investigation and validation.</li>
+                <li>Use the right report family for the right level of review.</li>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s3">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Framework</div><h1>Start With the Questions</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body" style="background:linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);">
+          <div style="font-size:13px;color:var(--blue-light);max-width:720px;line-height:1.6;">FDS is most effective when you begin with the business question you are trying to answer.</div>
+          <div class="question-grid">
+            <div class="q-card" onclick="openAcrylicByKey('q_budget')"><div class="q-icon">💰</div><div class="q-text">What is my current budget and available balance?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_project')"><div class="q-icon">📈</div><div class="q-text">How is this project performing against budget?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_spfr')"><div class="q-icon">🔬</div><div class="q-text">How is this sponsored project tracking against spending and funding?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_transactions')"><div class="q-icon">🧾</div><div class="q-text">What transactions have posted to this project or financial string?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_payroll')"><div class="q-icon">👤</div><div class="q-text">Are payroll charges accurate and appropriate?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_commitments')"><div class="q-icon">📦</div><div class="q-text">What commitments or obligations remain outstanding?</div></div>
+            <div class="q-card" onclick="openAcrylicByKey('q_close')" style="grid-column:1 / span 2;"><div class="q-icon">🗓</div><div class="q-text">What requires review or cleanup before close?</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s4">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Structure</div><h1>FDS Reports by Business Purpose</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div style="font-size:13px;color:var(--text-muted);max-width:690px;line-height:1.6;">FDS reports can be grouped into four categories based on how they are used.</div>
+          <div class="category-grid">
+            <div class="cat-card" onclick="openAcrylicByKey('cat_financial')"><h3>Financial Oversight</h3><p>Understand overall financial position, budget status, and available balance.</p></div>
+            <div class="cat-card" onclick="openAcrylicByKey('cat_sponsored')"><h3>Sponsored Project Management</h3><p>Monitor grant and contract activity, funding, commitments, and overall award health.</p></div>
+            <div class="cat-card" onclick="openAcrylicByKey('cat_operations')"><h3>Transaction &amp; Operations</h3><p>Review detailed activity, payroll, procurement, and transaction-level behavior.</p></div>
+            <div class="cat-card" onclick="openAcrylicByKey('cat_close')"><h3>Reconciliation &amp; Close</h3><p>Ensure accuracy, validate balances, and support period-end and fiscal year-end review.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s5">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Approach</div><h1>How to Choose the Right Report</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="detail-grid">
+            <div class="detail-tile" onclick="openAcrylicByKey('flow_question')"><h3>1. Start With the Question</h3><p>Clarify the business need before opening FDS. The question should determine the report—not the folder name.</p></div>
+            <div class="detail-tile" onclick="openAcrylicByKey('flow_summary')"><h3>2. Use Summary First</h3><p>Begin with high-level reports to understand position, trend, and context before reviewing underlying activity.</p></div>
+            <div class="detail-tile" onclick="openAcrylicByKey('flow_detail')"><h3>3. Drill Into Detail Only When Needed</h3><p>Move to transaction, payroll, or procurement reports only after the summary surfaces a specific issue.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s6">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Access</div><h1>How to Access FDS Reports</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="video-layout">
+            <div class="video-frame">
+              <h2>How to Access FDS Reports</h2>
+              <p>This short walkthrough demonstrates how to access FDS reports within Columbia’s financial systems. Use this slide as the entry point for a simple navigation video or narrated system orientation.</p>
+            </div>
+            <div class="video-panel">
+              <div class="section-label">Embedded video covers</div>
+              <div class="video-list">
+                <div>Navigation to FDS</div>
+                <div>Where reports are located</div>
+                <div>Basic system orientation</div>
+              </div>
+              <div class="why-card" style="margin-top:6px;"><div class="meta-label">Use This Slide For</div><div class="meta-value">A brief system walkthrough before users move into report-specific training.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s7">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Category 01</div><h1>Financial Oversight: Where to Start</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="report-layout">
+            <div class="report-main">
+              <div class="context">Primary Question</div>
+              <div class="hero-question">How are we performing overall?</div>
+              <ul class="bullet-list">
+                <li><strong>Primary Report: Project Summary.</strong> Provides a high-level view of budget, actuals, and available balance.</li>
+                <li>Displays beginning balance, ending balance, and year-to-date activity.</li>
+                <li>Serves as the primary starting point for most financial reviews.</li>
+                <li><strong>Key reminder:</strong> Project Summary is not used for reconciliation.</li>
+              </ul>
+              <div class="report-strip">
+                <div class="report-card" onclick="openAcrylicByKey('fo_project_summary')"><div class="kicker">Primary</div><div class="name">Project Summary</div><div class="desc">Starting point for overall financial review.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('fo_cob')"><div class="kicker">Supporting</div><div class="name">COB</div><div class="desc">Adds year-over-year and forecasting perspective.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('fo_supporting')"><div class="kicker">Supporting</div><div class="name">Claim on Cash / Fund Balance / ChartField Statements</div><div class="desc">Supplementary views for cash, balances, and chartstring activity.</div></div>
+              </div>
+            </div>
+            <div class="report-side">
+              <div class="meta-card primary"><div class="meta-label">Embedded Video Covers</div><div class="meta-value">How to run and interpret the Project Summary report.</div></div>
+              <div class="meta-card"><div class="meta-label">Best Used For</div><div class="meta-value">Budget position · available balance · beginning and ending balance review · management-level oversight</div></div>
+              <div class="why-card"><div class="meta-label">Why It Matters</div><div class="meta-value">This is where most financial review should begin because it frames the overall position before any drilldown occurs.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s8">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Category 02</div><h1>Sponsored Project Management (SPFR)</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="report-layout">
+            <div class="report-main">
+              <div class="context">Primary Question</div>
+              <div class="hero-question">How is this sponsored project performing?</div>
+              <ul class="bullet-list">
+                <li><strong>Primary Report: Sponsored Project Financial Report (SPFR).</strong> Provides a consolidated view of project-level financial activity.</li>
+                <li>Tracks budget, expenditures, and available funding.</li>
+                <li>Supports monitoring of receivables and overall project health.</li>
+                <li><strong>Summary vs. Detail:</strong> Summary assesses overall project performance; detail validates individual activity.</li>
+                <li><strong>When to use:</strong> Monthly monitoring, interim and final reporting, and project close review.</li>
+              </ul>
+              <div class="report-strip">
+                <div class="report-card" onclick="openAcrylicByKey('spfr_summary')"><div class="kicker">Summary</div><div class="name">SPFR Summary Report</div><div class="desc">Best for award health and budget category review.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('spfr_detail')"><div class="kicker">Detail</div><div class="name">SPFR Detail Report</div><div class="desc">Best for investigating transactions and validating activity.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('spfr_use_cases')"><div class="kicker">Use</div><div class="name">When to Use SPFR</div><div class="desc">Monthly monitoring, reporting, and close support.</div></div>
+              </div>
+            </div>
+            <div class="report-side">
+              <div class="meta-card primary"><div class="meta-label">Embedded Video Covers</div><div class="meta-value">How to use SPFR to monitor sponsored project performance.</div></div>
+              <div class="meta-card"><div class="meta-label">Primary Roles</div><div class="meta-value">Grant managers · department administrators · PIs · post-award staff</div></div>
+              <div class="why-card"><div class="meta-label">Why It Matters</div><div class="meta-value">SPFR is the core sponsored project oversight report because it shows budget, spending, commitments, and remaining funding in one framework.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s9">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Category 03</div><h1>Transaction &amp; Operational Reporting</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="report-layout">
+            <div class="report-main">
+              <div class="context">Primary Question</div>
+              <div class="hero-question">What actually has occurred?</div>
+              <ul class="bullet-list">
+                <li><strong>ChartField Detail Statement:</strong> Provides transaction-level detail for a given financial string.</li>
+                <li>Used to review specific activity and identify anomalies.</li>
+                <li><strong>Payroll Reporting:</strong> Includes payroll detail and summary reports for salary review, effort monitoring, and fringe analysis.</li>
+                <li><strong>Procurement:</strong> Includes Purchase Order Open Commitments and P-Card activity for outstanding obligations and purchasing review.</li>
+                <li><strong>Key reminder:</strong> These reports are used for detailed review and investigation—not for high-level financial oversight.</li>
+              </ul>
+              <div class="detail-grid" style="margin-top:8px;">
+                <div class="detail-tile" onclick="openAcrylicByKey('to_chartfield')"><h3>ChartField Detail</h3><p>Use to investigate transaction-level activity tied to a specific financial string.</p></div>
+                <div class="detail-tile" onclick="openAcrylicByKey('to_payroll')"><h3>Payroll</h3><p>Use payroll detail and summary reports based on the level of review needed.</p></div>
+                <div class="detail-tile" onclick="openAcrylicByKey('to_procurement')"><h3>Procurement</h3><p>Use PO commitments and P-Card reporting to review outstanding activity and follow-up items.</p></div>
+              </div>
+            </div>
+            <div class="report-side">
+              <div class="meta-card primary"><div class="meta-label">Embedded Video Covers</div><div class="meta-value">ChartField Detail · Payroll review and allocations · Procurement activity and open commitments</div></div>
+              <div class="meta-card"><div class="meta-label">Best Used For</div><div class="meta-value">Investigation · anomaly review · source activity validation · payroll and purchasing support</div></div>
+              <div class="why-card"><div class="meta-label">Why It Matters</div><div class="meta-value">These reports answer the question behind the number. They are the investigative layer—not the opening view.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s10">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Category 04</div><h1>Reconciliation &amp; Close</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="report-layout">
+            <div class="report-main">
+              <div class="context">Primary Question</div>
+              <div class="hero-question">Are the financials accurate and complete?</div>
+              <ul class="bullet-list">
+                <li><strong>Primary Report: Trial Balance.</strong> Serves as the primary tool for reconciliation.</li>
+                <li>Provides a detailed view of balances by account.</li>
+                <li>Supports validation of financial accuracy.</li>
+                <li><strong>Supporting Reports:</strong> Financial statements, fiscal year-end reports, and close and cleanup reports.</li>
+                <li><strong>Key reminder:</strong> Use the Trial Balance—not summary reports—for reconciliation and validation.</li>
+              </ul>
+              <div class="report-strip">
+                <div class="report-card" onclick="openAcrylicByKey('rc_trial_balance')"><div class="kicker">Primary</div><div class="name">Trial Balance</div><div class="desc">Core reconciliation and validation report.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('rc_statements')"><div class="kicker">Supporting</div><div class="name">Financial Statements</div><div class="desc">Context for official balances and reporting support.</div></div>
+                <div class="report-card" onclick="openAcrylicByKey('rc_close')"><div class="kicker">Supporting</div><div class="name">Close &amp; Cleanup Reports</div><div class="desc">Year-end and period-end supporting review set.</div></div>
+              </div>
+            </div>
+            <div class="report-side">
+              <div class="meta-card primary"><div class="meta-label">Primary Role</div><div class="meta-value">Reconciliation, validation, and close support</div></div>
+              <div class="meta-card"><div class="meta-label">Best Used For</div><div class="meta-value">Balance validation · account-level review · close preparation · accuracy confirmation</div></div>
+              <div class="why-card"><div class="meta-label">Why It Matters</div><div class="meta-value">This is the control point. Reconciliation should rely on detailed balance support rather than summary operating views.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide" id="s11">
+      <div class="slide-inner">
+        <div class="slide-header"><div><div class="eyebrow">Summary</div><h1>Key Takeaways</h1></div></div>
+        <div class="header-rule"></div>
+        <div class="slide-body">
+          <div class="takeaway-grid">
+            <div class="takeaway-card"><h3>Begin with the business question</h3><p>Decide what you need to know before choosing the report.</p></div>
+            <div class="takeaway-card"><h3>Use summary reports first</h3><p>Start with the overall financial position before drilling into detail.</p></div>
+            <div class="takeaway-card"><h3>Use detail reports to investigate</h3><p>Move into transactions, payroll, or procurement only when something needs explanation.</p></div>
+            <div class="takeaway-card"><h3>Select reports by purpose</h3><p>Choose reports based on the business objective—not report name or location.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="prevBtn" onclick="navigate(-1)" disabled>◀ Prev</button>
+    <button class="ctrl-btn home-btn" onclick="goTo(0)">⌂ Home</button>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="slide-counter"><span id="curSlide">1</span> / <span id="totSlide">11</span></div>
+    <button class="ctrl-btn" id="nextBtn" onclick="navigate(1)">Next ▶</button>
+  </div>
+  <div class="dot-nav" id="dotNav"></div>
+</div>
+
+<div class="acrylic-backdrop" id="acrylicBackdrop" onclick="closeAcrylic()"></div>
+<div class="acrylic-card" id="acrylicCard">
+  <div class="ac-header">
+    <div class="ac-icon" id="acIcon">💰</div>
+    <div style="flex:1;min-width:0;">
+      <div class="ac-question" id="acQuestion">Question</div>
+      <div class="ac-subtitle" id="acSubtitle">Subtitle</div>
+    </div>
+    <div class="ac-close" onclick="closeAcrylic()">✕</div>
+  </div>
+  <div class="ac-divider"></div>
+  <div class="ac-label">Recommended Reports / Guidance</div>
+  <div class="ac-reports" id="acReports"></div>
+  <div class="ac-hint">Click anywhere outside to dismiss</div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const total = slides.length;
+let current = 0;
+let transitioning = false;
+const dotNav = document.getElementById('dotNav');
+document.getElementById('totSlide').textContent = total;
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.addEventListener('click', () => goTo(i));
+  dotNav.appendChild(d);
+}
+function goTo(idx) {
+  if (transitioning || idx === current) return;
+  transitioning = true;
+  const prev = slides[current];
+  const next = slides[idx];
+  prev.classList.remove('active');
+  prev.classList.add('exit');
+  next.classList.add('active');
+  setTimeout(() => {
+    prev.classList.remove('exit');
+    transitioning = false;
+  }, 450);
+  current = idx;
+  updateUI();
+}
+function navigate(dir) { goTo(Math.max(0, Math.min(total - 1, current + dir))); }
+function updateUI() {
+  document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === current));
+  document.getElementById('curSlide').textContent = current + 1;
+  document.getElementById('progressFill').style.width = ((current + 1) / total * 100) + '%';
+  document.getElementById('prevBtn').disabled = current === 0;
+  document.getElementById('nextBtn').disabled = current === total - 1;
+}
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('acrylicCard').classList.contains('open')) {
+    if (e.key === 'Escape') closeAcrylic();
+    return;
+  }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') navigate(1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') navigate(-1);
+  if (e.key === 'Home') goTo(0);
+});
+
+const acrylicData = {
+  q_budget: {
+    icon: '💰', question: 'Current Budget and Available Balance', subtitle: 'Start with summary views that show budget, activity, and what remains available.',
+    reports: [
+      { name: 'Project Summary', desc: 'Best opening report for overall budget, actuals, and available balance review.' },
+      { name: 'ChartField Summary Statement', desc: 'Best when the question is chartstring-based rather than project-based.' },
+      { name: 'COB', desc: 'Useful when the review also needs prior-year and forecast perspective.' }
+    ]
+  },
+  q_project: {
+    icon: '📈', question: 'Project Performance Against Budget', subtitle: 'Use project-level summary reports before reviewing underlying transactions.',
+    reports: [
+      { name: 'Project Summary', desc: 'Primary report for project-level performance, balances, and activity.' },
+      { name: 'Claim on Cash / Fund Balance', desc: 'Helpful supporting context for overall project financial position.' },
+      { name: 'ChartField Statements', desc: 'Use when the project review needs supporting chartstring detail.' }
+    ]
+  },
+  q_spfr: {
+    icon: '🔬', question: 'Sponsored Project Tracking', subtitle: 'Use SPFR first to review sponsored performance, spending, and remaining funding.',
+    reports: [
+      { name: 'SPFR Summary', desc: 'Best for overall sponsored project performance and available funding by category.' },
+      { name: 'SPFR Detail', desc: 'Best for reviewing individual transactions and validating activity.' },
+      { name: 'SAPO / Commitment Support', desc: 'Helpful when open obligations affect sponsored balances.' }
+    ]
+  },
+  q_transactions: {
+    icon: '🧾', question: 'Posted Transactions', subtitle: 'Use detail-oriented reports when you need to know what actually posted.',
+    reports: [
+      { name: 'ChartField Detail Statement', desc: 'Primary transaction-level detail report for a given financial string.' },
+      { name: 'Trial Balance', desc: 'Use when the question is balance support and account-level validation.' },
+      { name: 'ChartField Transaction Statement', desc: 'Useful for understanding transaction flow and timing.' }
+    ]
+  },
+  q_payroll: {
+    icon: '👤', question: 'Payroll Accuracy and Appropriateness', subtitle: 'Use payroll-specific reports to validate salary, fringe, and allocation behavior.',
+    reports: [
+      { name: 'Payroll Detail Report', desc: 'Best for employee-level review of salary and fringe charges.' },
+      { name: 'Payroll Summary Report', desc: 'Best for summarized payroll review and quicker total-level validation.' },
+      { name: 'Department Employee Report', desc: 'Helpful supporting report for employee assignment and distribution context.' }
+    ]
+  },
+  q_commitments: {
+    icon: '📦', question: 'Outstanding Commitments and Obligations', subtitle: 'Use commitment-focused reports to see what is still tying up budget.',
+    reports: [
+      { name: 'PO Open Commitment', desc: 'Primary report for open purchase orders and remaining encumbrances.' },
+      { name: 'P-Card Activity', desc: 'Useful when purchasing card transactions may be affecting balances.' },
+      { name: 'Open Procurement Review', desc: 'Helpful for identifying items that may require follow-up or cleanup.' }
+    ]
+  },
+  q_close: {
+    icon: '🗓', question: 'Review and Cleanup Before Close', subtitle: 'Use reconciliation and close-focused reports when accuracy and completeness are the objective.',
+    reports: [
+      { name: 'Trial Balance', desc: 'Best starting point for reconciliation and validation.' },
+      { name: 'Fiscal Year-End Reports', desc: 'Helpful for close support, cleanup, and formal period-end review.' },
+      { name: 'Close / Cleanup Reports', desc: 'Useful for identifying outstanding items requiring action.' }
+    ]
+  },
+  cat_financial: {
+    icon: '1', question: 'Financial Oversight', subtitle: 'Understand overall financial position and high-level budget performance.',
+    reports: [
+      { name: 'Primary Focus', desc: 'Budget, actuals, available balance, and overall operating position.' },
+      { name: 'Best Starting Reports', desc: 'Project Summary, COB, and supporting cash or balance reports.' },
+      { name: 'Best Use Case', desc: 'Management review and starting-point financial oversight.' }
+    ]
+  },
+  cat_sponsored: {
+    icon: '2', question: 'Sponsored Project Management', subtitle: 'Monitor grant and contract activity, funding, and award health.',
+    reports: [
+      { name: 'Primary Focus', desc: 'Budget, expenditures, receivables, commitments, and award-level performance.' },
+      { name: 'Best Starting Reports', desc: 'SPFR Summary first, then SPFR Detail as needed.' },
+      { name: 'Best Use Case', desc: 'Monthly monitoring, reporting support, and project close review.' }
+    ]
+  },
+  cat_operations: {
+    icon: '3', question: 'Transaction & Operations', subtitle: 'Review detailed activity, payroll, procurement, and underlying transactions.',
+    reports: [
+      { name: 'Primary Focus', desc: 'What posted, what was charged, and what activity needs explanation.' },
+      { name: 'Best Starting Reports', desc: 'ChartField Detail, Payroll reporting, and Procurement reporting.' },
+      { name: 'Best Use Case', desc: 'Investigation, anomaly review, and operational follow-up.' }
+    ]
+  },
+  cat_close: {
+    icon: '4', question: 'Reconciliation & Close', subtitle: 'Ensure accuracy and support period-end or fiscal year-end reporting.',
+    reports: [
+      { name: 'Primary Focus', desc: 'Balance validation, completeness, and reporting integrity.' },
+      { name: 'Best Starting Reports', desc: 'Trial Balance first, then supporting close reports.' },
+      { name: 'Best Use Case', desc: 'Reconciliation, close support, and financial accuracy review.' }
+    ]
+  },
+  flow_question: {
+    icon: '1', question: 'Start With the Question', subtitle: 'The business objective should determine the report—not the report list.',
+    reports: [
+      { name: 'Position Question', desc: 'Use summary reports when the question is about performance or available balance.' },
+      { name: 'Activity Question', desc: 'Use operational reports when the question is about what posted or who was charged.' },
+      { name: 'Control Question', desc: 'Use reconciliation reports when the question is about accuracy and completeness.' }
+    ]
+  },
+  flow_summary: {
+    icon: '2', question: 'Use Summary Reports First', subtitle: 'Summary reports frame the position before any investigation begins.',
+    reports: [
+      { name: 'Project Summary / COB', desc: 'Use for overall financial oversight.' },
+      { name: 'SPFR Summary', desc: 'Use for sponsored project performance.' },
+      { name: 'Why It Works', desc: 'You see the problem before choosing the right detail report.' }
+    ]
+  },
+  flow_detail: {
+    icon: '3', question: 'Drill Into Detail Only When Needed', subtitle: 'Use transaction, payroll, and procurement detail only after the summary identifies the issue.',
+    reports: [
+      { name: 'ChartField Detail', desc: 'Use for transaction investigation.' },
+      { name: 'Payroll Reports', desc: 'Use for salary, fringe, and allocation review.' },
+      { name: 'Trial Balance / Procurement', desc: 'Use for balance support and outstanding obligation review.' }
+    ]
+  },
+  fo_project_summary: {
+    icon: 'P', question: 'Project Summary', subtitle: 'Primary starting point for most financial oversight reviews.',
+    reports: [
+      { name: 'What It Shows', desc: 'Budget, actuals, beginning balance, ending balance, and year-to-date activity.' },
+      { name: 'Best Use', desc: 'Overall financial review and available balance analysis.' },
+      { name: 'Important Reminder', desc: 'Project Summary is not used for reconciliation.' }
+    ]
+  },
+  fo_cob: {
+    icon: 'C', question: 'COB', subtitle: 'Supporting report for broader operating context.',
+    reports: [
+      { name: 'What It Adds', desc: 'Current-year performance, prior-year comparison, and directional view.' },
+      { name: 'Best Use', desc: 'Leadership-level oversight and variance framing.' },
+      { name: 'Use With', desc: 'Project Summary when overall position needs broader context.' }
+    ]
+  },
+  fo_supporting: {
+    icon: 'S', question: 'Supporting Financial Oversight Reports', subtitle: 'Use these as complements—not replacements—for the primary opening report.',
+    reports: [
+      { name: 'Claim on Cash', desc: 'Adds cash-position context where relevant.' },
+      { name: 'Fund Balance / Overdraft', desc: 'Supports review of negative or constrained balances.' },
+      { name: 'ChartField Statements', desc: 'Adds chartstring-level supporting detail.' }
+    ]
+  },
+  spfr_summary: {
+    icon: 'S', question: 'SPFR Summary Report', subtitle: 'Primary sponsored project management view.',
+    reports: [
+      { name: 'What It Shows', desc: 'Budget, expenditures, available funding, and overall project health.' },
+      { name: 'Best Use', desc: 'Monthly monitoring, interim reporting, and sponsored oversight.' },
+      { name: 'Why It Matters', desc: 'This is the best first view of how the award is tracking.' }
+    ]
+  },
+  spfr_detail: {
+    icon: 'D', question: 'SPFR Detail Report', subtitle: 'Use detail only when the summary raises a specific concern.',
+    reports: [
+      { name: 'What It Shows', desc: 'Individual transactions and validated activity behind the summary.' },
+      { name: 'Best Use', desc: 'Transaction review and explanation of category-level issues.' },
+      { name: 'Use After', desc: 'SPFR Summary identifies the area requiring investigation.' }
+    ]
+  },
+  spfr_use_cases: {
+    icon: 'U', question: 'When to Use SPFR', subtitle: 'SPFR should be part of the regular sponsored reporting rhythm.',
+    reports: [
+      { name: 'Monthly Financial Monitoring', desc: 'Use to track award performance over time.' },
+      { name: 'Interim and Final Reporting', desc: 'Use to support formal sponsored reporting needs.' },
+      { name: 'Project Close and Final Review', desc: 'Use to confirm final position before closeout.' }
+    ]
+  },
+  to_chartfield: {
+    icon: 'C', question: 'ChartField Detail Statement', subtitle: 'Primary operational report for transaction-level review.',
+    reports: [
+      { name: 'What It Shows', desc: 'Detailed posted activity for a given financial string.' },
+      { name: 'Best Use', desc: 'Specific transaction review and anomaly identification.' },
+      { name: 'Reminder', desc: 'Use for investigation—not for high-level oversight.' }
+    ]
+  },
+  to_payroll: {
+    icon: 'P', question: 'Payroll Reporting', subtitle: 'A specialized operational area requiring the right level of detail.',
+    reports: [
+      { name: 'Payroll Detail', desc: 'Best for employee-level salary and fringe review.' },
+      { name: 'Payroll Summary', desc: 'Best for summarized payroll review.' },
+      { name: 'Best Use', desc: 'Salary review, effort monitoring, and fringe analysis.' }
+    ]
+  },
+  to_procurement: {
+    icon: 'O', question: 'Procurement Reporting', subtitle: 'Use procurement reports to review obligations and purchasing activity.',
+    reports: [
+      { name: 'PO Open Commitments', desc: 'Best for outstanding commitments and open encumbrances.' },
+      { name: 'P-Card Activity', desc: 'Best for card-based purchasing activity.' },
+      { name: 'Best Use', desc: 'Follow-up, cleanup, and operational purchasing review.' }
+    ]
+  },
+  rc_trial_balance: {
+    icon: 'T', question: 'Trial Balance', subtitle: 'Primary report for reconciliation and balance validation.',
+    reports: [
+      { name: 'What It Shows', desc: 'Detailed balances by account.' },
+      { name: 'Best Use', desc: 'Validation of financial accuracy and completeness.' },
+      { name: 'Reminder', desc: 'Use Trial Balance—not summary reports—for reconciliation.' }
+    ]
+  },
+  rc_statements: {
+    icon: 'F', question: 'Financial Statements', subtitle: 'Supporting reconciliation and reporting context.',
+    reports: [
+      { name: 'What They Add', desc: 'Formal view of balances and position for reporting support.' },
+      { name: 'Best Use', desc: 'Context around official financial presentation.' },
+      { name: 'Use With', desc: 'Trial Balance and other close support reports.' }
+    ]
+  },
+  rc_close: {
+    icon: 'C', question: 'Close and Cleanup Reports', subtitle: 'Use these reports to support period-end and fiscal year-end review.',
+    reports: [
+      { name: 'Fiscal Year-End Reports', desc: 'Support year-end validation and cleanup.' },
+      { name: 'Close Review', desc: 'Help identify items requiring follow-up.' },
+      { name: 'Best Use', desc: 'Use alongside Trial Balance when accuracy and completeness matter most.' }
+    ]
+  }
+};
+
+function openAcrylicByKey(key) {
+  const data = acrylicData[key];
+  if (!data) return;
+  document.getElementById('acIcon').textContent = data.icon;
+  document.getElementById('acQuestion').textContent = data.question;
+  document.getElementById('acSubtitle').textContent = data.subtitle || '';
+  document.getElementById('acReports').innerHTML = data.reports.map(r => `
+    <div class="ac-report-item">
+      <div class="ar-name">${r.name}</div>
+      <div class="ar-desc">${r.desc}</div>
+    </div>
+  `).join('');
+  document.getElementById('acrylicBackdrop').classList.add('open');
+  requestAnimationFrame(() => requestAnimationFrame(() => document.getElementById('acrylicCard').classList.add('open')));
+}
+function closeAcrylic() {
+  document.getElementById('acrylicCard').classList.remove('open');
+  document.getElementById('acrylicBackdrop').classList.remove('open');
+}
+
+updateUI();
+</script>
+</body>
+</html>
